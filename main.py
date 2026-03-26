@@ -9,6 +9,7 @@ import threading
 import time
 import json
 import threading
+import undetected_chromedriver as uc
 
 TOKEN = "8772028910:AAGdZU_P3yT72ZTkBlPkC5cQzp8RhC3QYFc"
 CHAT_ID = "2103276083"
@@ -33,18 +34,12 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
 def create_driver():
-    options = Options()
-
+    options = uc.ChromeOptions()
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
-    options.add_argument("--disable-gpu")
-    options.add_argument("--window-size=1920,1080")
 
-    # Important for cloud
-    options.binary_location = "/usr/bin/chromium"
-
-    driver = webdriver.Chrome(options=options)
+    driver = uc.Chrome(options=options)
     return driver
 driver = create_driver()
 driver.get("https://arms.sse.saveetha.com/")
